@@ -650,6 +650,11 @@ std::vector<double> SoapyPlutoSDR::listSampleRates( const int direction, const s
 	options.push_back(8e6);
 	options.push_back(9e6);
 	options.push_back(10e6);
+    options.push_back(12e6);
+    options.push_back(16e6);
+    options.push_back(20e6);
+    options.push_back(24e6);
+    options.push_back(30.72e6);
 	return(options);
 
 }
@@ -724,6 +729,11 @@ std::vector<double> SoapyPlutoSDR::listBandwidths( const int direction, const si
 	options.push_back(8e6);
 	options.push_back(9e6);
 	options.push_back(10e6);
+    options.push_back(12e6);
+    options.push_back(14e6);
+    options.push_back(16e6);
+    options.push_back(20e6);
+    options.push_back(24e6);
 	return(options);
 
 }

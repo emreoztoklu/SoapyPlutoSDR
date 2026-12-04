@@ -302,7 +302,7 @@ void rx_streamer::set_buffer_size_by_samplerate(const size_t samplerate) {
         power_of_2_nb_samples++;
     }
 
-    this->set_buffer_size(1 << power_of_2_nb_samples);
+    this->set_buffer_size(samplerate == 16000000 ? 2097152 : (1 << power_of_2_nb_samples));
 
 	SoapySDR_logf(SOAPY_SDR_INFO, "Auto setting Buffer Size: %lu", (unsigned long)buffer_size);
 
