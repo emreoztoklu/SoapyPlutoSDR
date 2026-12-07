@@ -106,9 +106,9 @@ static std::vector<SoapySDR::Kwargs> find_PlutoSDR(const SoapySDR::Kwargs &args)
 			iio_context *ctx = nullptr;
 			ctx = iio_create_network_context(args.at("hostname").c_str());
 			if (ctx == nullptr) continue; //failed to connect
-			options.clear();
-                        options["device"] = "PlutoSDR";
-                        options["hostname"] = args.at("hostname");
+			options.clear(); // Clear the stale URI from the previous context.
+			options["device"] = "PlutoSDR";
+			options["hostname"] = args.at("hostname");
 
 			std::ostringstream label_str;
 			label_str << options["device"] << " #0 " << options["hostname"];

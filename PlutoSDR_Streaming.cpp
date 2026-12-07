@@ -302,6 +302,12 @@ void rx_streamer::set_buffer_size_by_samplerate(const size_t samplerate) {
         power_of_2_nb_samples++;
     }
 
+    // Typical automatic buffer sizes are 131072 samples at 5 MSps,
+    // 262144 at 10 MSps, and 524288 at 16 MSps.
+    // At exactly 16 MSps, use 2097152 samples instead (4x the usual
+    // size, or 8 MiB for 16-bit I/Q), to help reduce RX overflows
+    // during network streaming, at the cost of increased latency.
+    // All other sample rates retain the normal sizing algorithm.
     this->set_buffer_size(samplerate == 16000000 ? 2097152 : (1 << power_of_2_nb_samples));
 
 	SoapySDR_logf(SOAPY_SDR_INFO, "Auto setting Buffer Size: %lu", (unsigned long)buffer_size);
